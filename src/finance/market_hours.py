@@ -247,8 +247,3 @@ class MarketHours:
         delta = (close_dt - now).total_seconds() / 60
         return max(int(delta), 0)
 
-    def get_holidays_this_year(self) -> list[str]:
-        """Get all holidays for this year (useful for /markets command)."""
-        if not self.exchange_code:
-            return []
-        return sorted(self._holidays.get_holidays(self.exchange_code))

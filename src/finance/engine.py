@@ -139,7 +139,6 @@ class TradingEngine:
     def _analyze_ticker(self, ticker: str, sentiment_map: dict) -> Optional[Signal]:
         """Full analysis pipeline for one ticker."""
         # Get historical data (with caching)
-        cache_key = f"{self.market_name}:{ticker}"
         df = cached_history(ticker, "1d")
         if df is None:
             df = self.trader.get_historical_data(ticker)

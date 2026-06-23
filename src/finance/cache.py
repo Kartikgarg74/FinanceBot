@@ -79,25 +79,9 @@ def get_cache() -> TTLCache:
     return _cache
 
 
-def cached_quote(ticker: str) -> Any | None:
-    return _cache.get(f"quote:{ticker}")
-
-
-def set_cached_quote(ticker: str, data: dict) -> None:
-    _cache.set(f"quote:{ticker}", data, QUOTE_TTL)
-
-
 def cached_history(ticker: str, interval: str) -> Any | None:
     return _cache.get(f"history:{ticker}:{interval}")
 
 
 def set_cached_history(ticker: str, interval: str, data: Any) -> None:
     _cache.set(f"history:{ticker}:{interval}", data, HISTORY_TTL)
-
-
-def cached_sentiment(ticker: str) -> Any | None:
-    return _cache.get(f"sentiment:{ticker}")
-
-
-def set_cached_sentiment(ticker: str, data: Any) -> None:
-    _cache.set(f"sentiment:{ticker}", data, SENTIMENT_TTL)

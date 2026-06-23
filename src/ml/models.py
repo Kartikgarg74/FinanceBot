@@ -158,7 +158,7 @@ class TradingModelTrainer:
         """Train a final model on all CV data (before holdout evaluation)."""
         y_mapped = y_train.map({-1: 0, 0: 1, 1: 2}).astype(int)
         model = self._create_model(model_name, class_weights)
-        model.fit(X_mapped := X_train, y_mapped)
+        model.fit(X_train, y_mapped)
         logger.info("Final %s model trained on %d samples", model_name, len(X_train))
         return model
 

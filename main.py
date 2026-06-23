@@ -128,7 +128,7 @@ async def run_finance(args, config_loader, ai_router, telegram_bot):
     from src.utils.scheduler import JobScheduler
     scheduler = JobScheduler()
 
-    for name, engine, cfg in engines:
+    for name, engine, cfg, _ in engines:
         tickers = cfg.get("watchlist", cfg.get("pairs", []))
         schedule = cfg.get("schedule", {})
 
