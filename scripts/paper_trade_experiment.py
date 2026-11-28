@@ -146,8 +146,8 @@ def run_arm(timeframe: str):
     # Market hours check (NSE: 9:15 AM - 3:30 PM IST)
     market_hours = MarketHours("india", {"schedule": {"market_hours": "09:15-15:30", "timezone": "Asia/Kolkata"}})
 
-    # Track last seen prices to detect stale data
-    last_prices: dict[str, float] = {}
+    # Track last seen bar timestamps to detect stale data (price-based check was too aggressive)
+    last_prices: dict[str, object] = {}  # ticker -> last bar datetime index
 
     logger.info("=" * 60)
     logger.info("EXPERIMENT ARM: %s | Interval: %s | Capital: Rs %s",
@@ -233,11 +233,12 @@ def run_arm(timeframe: str):
 
                     current_price = float(df["Close"].iloc[-1])
 
-                    # FIX 3: Detect stale data — skip if price unchanged from last cycle
-                    prev_price = last_prices.get(ticker)
-                    if prev_price is not None and abs(current_price - prev_price) < 0.01:
-                        continue  # Stale data, skip
-                    last_prices[ticker] = current_price
+                    # FIX 3: Detect stale data — skip only if the last bar's timestamp unchanged
+                    current_bar_time = df.index[-1]
+                    prev_bar_time = last_prices.get(ticker)
+                    if prev_bar_time is not None and current_bar_time == prev_bar_time:
+                        continue  # Same bar timestamp, no new candle yet
+                    last_prices[ticker] = current_bar_time
 
                     action, conf, price = predict_single(model, meta, df, pipeline)
                     atr = ta.atr(df["High"], df["Low"], df["Close"], length=14)  # noqa: already imported
